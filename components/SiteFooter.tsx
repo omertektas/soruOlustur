@@ -33,10 +33,22 @@ export async function SiteFooter() {
               <Link href={routes.search()}>Soru ara</Link>
             </li>
           </ul>
+          <span className="eyebrow footer-subhead">Yasal</span>
+          <ul>
+            <li>
+              <Link href={routes.privacy}>Gizlilik ve KVKK</Link>
+            </li>
+            <li>
+              <Link href={routes.terms}>Kullanım koşulları</Link>
+            </li>
+            <li>
+              <Link href={routes.contact}>İletişim ve künye</Link>
+            </li>
+          </ul>
         </nav>
       </div>
       <div className="container footer-bottom muted small">
-        © {new Date().getFullYear()} {siteConfig.publisher}. Cevaplar özet niteliğindedir; resmi dokümantasyonla pekiştirin.
+        © {new Date().getFullYear()} {siteConfig.name} · {siteConfig.owner.name}. Cevaplar özet niteliğindedir; resmi dokümantasyonla pekiştirin.
       </div>
     </footer>
   );

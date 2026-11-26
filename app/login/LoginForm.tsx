@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
+import { routes } from "@/lib/site";
 import { signIn, signUp, type AuthState } from "./actions";
 
 export function LoginForm({ next, initialError }: { next: string; initialError?: string }) {
@@ -55,6 +57,26 @@ export function LoginForm({ next, initialError }: { next: string; initialError?:
             />
             {mode === "register" && <small className="muted">En az 8 karakter.</small>}
           </div>
+          {mode === "register" && (
+            <div className="field">
+              <label className="check">
+                <input type="checkbox" name="acceptTerms" required />
+                <span>
+                  <Link href={routes.terms} target="_blank">
+                    Kullanım Koşulları
+                  </Link>
+                  &apos;nı okudum ve kabul ediyorum.
+                </span>
+              </label>
+              <small className="muted">
+                Kişisel verileriniz{" "}
+                <Link href={routes.privacy} target="_blank">
+                  Gizlilik Politikası ve KVKK Aydınlatma Metni
+                </Link>{" "}
+                kapsamında işlenir.
+              </small>
+            </div>
+          )}
           {state.error && (
             <p className="notice notice-error" role="alert">
               {state.error}

@@ -15,6 +15,9 @@ export const ROUTES = {
   admin: { public: "/yonetim", internal: "/admin" },
   adminQuestions: { public: "/yonetim/sorular", internal: "/admin/questions" },
   adminUsers: { public: "/yonetim/kullanicilar", internal: "/admin/users" },
+  privacy: { public: "/gizlilik-politikasi", internal: "/privacy" },
+  terms: { public: "/kullanim-kosullari", internal: "/terms" },
+  contact: { public: "/iletisim", internal: "/contact" },
 } as const;
 
 export type RouteKey = keyof typeof ROUTES;

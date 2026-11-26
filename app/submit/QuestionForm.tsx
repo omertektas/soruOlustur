@@ -147,6 +147,14 @@ export function QuestionForm({ professions, topics }: { professions: Profession[
         </p>
       )}
 
+      <p className="muted small">
+        Göndererek içeriğin sana ait olduğunu ve{" "}
+        <Link href={routes.terms} target="_blank">
+          Kullanım Koşulları
+        </Link>
+        &apos;na uygun olduğunu kabul edersin. Onaylanan soru görünen adınla birlikte herkese açık yayınlanır.
+      </p>
+
       <button type="submit" className="btn btn-lg" disabled={pending}>
         {pending ? "Gönderiliyor…" : "Onaya gönder"}
       </button>

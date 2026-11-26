@@ -480,3 +480,13 @@ select.input { appearance: auto; }
   .prof-card { transition: none; }
   .prof-card:hover { transform: none; }
 }
+
+/* ---------- Legal pages & consent controls ---------- */
+.legal .prose { gap: 12px; }
+.legal .prose h2 { font-size: 20px; margin: 22px 0 0; }
+.legal .prose th[scope], .legal tbody th { width: 38%; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; cursor: pointer; }
+.check input { margin-top: 3px; width: 16px; height: 16px; flex: none; accent-color: var(--accent); }
+.footer-subhead { display: block; margin-top: 20px; }
+.danger-zone { border-top: 1px solid var(--line); padding-top: 28px; }
+.danger-zone .section-title { color: var(--hard); }

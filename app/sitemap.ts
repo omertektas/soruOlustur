@@ -29,6 +29,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
+    ...[routes.privacy, routes.terms, routes.contact].map((path) => ({
+      url: absoluteUrl(path),
+      changeFrequency: "yearly" as const,
+      priority: 0.2,
+    })),
     ...questions.map((q) => ({
       url: absoluteUrl(routes.question(q.slug)),
       lastModified: q.updatedAt,

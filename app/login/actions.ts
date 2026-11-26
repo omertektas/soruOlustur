@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { absoluteUrl, routes } from "@/lib/site";
+import { absoluteUrl, routes, siteConfig } from "@/lib/site";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { safeNextPath } from "@/lib/validation";
 
@@ -42,13 +42,15 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
   if (displayName.length < 2) return { error: "Görünen adınız en az 2 karakter olmalı.", email };
   if (!EMAIL_RE.test(email)) return { error: "Geçerli bir e-posta adresi girin.", email };
   if (password.length < 8) return { error: "Şifre en az 8 karakter olmalı.", email };
+  if (formData.get("acceptTerms") !== "on") return { error: "Devam etmek için Kullanım Koşulları'nı kabul etmelisiniz.", email };
 
   const supabase = await createServerSupabase();
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      data: { display_name: displayName },
+      // Record when (and which version of) the terms were accepted, as evidence of consent to the contract.
+      data: { display_name: displayName, terms_accepted_at: new Date().toISOString(), terms_version: siteConfig.legalUpdatedAt },
       emailRedirectTo: absoluteUrl(`${routes.authCallback}?next=${encodeURIComponent(next)}`),
     },
   });

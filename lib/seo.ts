@@ -81,7 +81,7 @@ export function websiteJsonLd() {
     name: siteConfig.name,
     url: siteConfig.url,
     inLanguage: "tr-TR",
-    publisher: { "@type": "Organization", name: siteConfig.publisher, url: siteConfig.url },
+    publisher: { "@type": "Person", name: siteConfig.owner.name },
     potentialAction: {
       "@type": "SearchAction",
       target: { "@type": "EntryPoint", urlTemplate: `${siteConfig.url}/ara?q={search_term_string}` },

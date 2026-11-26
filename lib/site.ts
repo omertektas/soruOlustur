@@ -7,7 +7,14 @@ export const siteConfig = {
     "Frontend, backend, full stack, mobil, yapay zeka, oyun geliştirme, network, gömülü sistemler ve elektrik-elektronik mülakat soruları; kod örnekleri ve ipuçlarıyla kısa, net cevaplar.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.oftechsolutions.com").replace(/\/+$/, ""),
   locale: "tr_TR",
-  publisher: "OFTECHSOLUTIONS",
+  /** The site is published by a private individual, who is also the data controller under KVKK. */
+  owner: {
+    name: "Ömer Faruk Tektaş",
+    email: "omerfaruktektas@outlook.com",
+    location: "İstanbul, Türkiye",
+  },
+  /** Last revision date of the privacy policy, terms of use and contact pages. */
+  legalUpdatedAt: "26 Kasım 2026",
 } as const;
 
 export function absoluteUrl(path = "/"): string {
@@ -27,6 +34,9 @@ function buildRoutes(prefix: typeof PUBLIC_PREFIX) {
     admin: prefix.admin,
     adminQuestions: (status?: string) => (status ? `${prefix.adminQuestions}?status=${status}` : prefix.adminQuestions),
     adminUsers: prefix.adminUsers,
+    privacy: prefix.privacy,
+    terms: prefix.terms,
+    contact: prefix.contact,
     authCallback: "/auth/callback",
     signOut: "/auth/sign-out",
   };

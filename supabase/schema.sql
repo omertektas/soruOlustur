@@ -451,3 +451,28 @@ grant execute on function public.admin_list_users() to authenticated;
 --   update public.profiles set role = 'admin'
 --   where id = (select id from auth.users where email = 'omertektas0824@gmail.com');
 -- =====================================================================
+
+-- ---------------------------------------------------------------------------
+-- Account deletion (KVKK m.7 / m.11): a signed-in user deletes their own account.
+-- Unpublished submissions are removed; approved questions stay online anonymously
+-- (author_id is set to null by the foreign key). Deleting auth.users cascades to profiles.
+-- ---------------------------------------------------------------------------
+create or replace function public.delete_own_account()
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+begin
+  if v_uid is null then
+    raise exception 'AUTH_REQUIRED' using errcode = '42501';
+  end if;
+  delete from public.questions where author_id = v_uid and status <> 'approved';
+  delete from auth.users where id = v_uid;
+end;
+$$;
+
+revoke execute on function public.delete_own_account() from public, anon;
+grant execute on function public.delete_own_account() to authenticated;
